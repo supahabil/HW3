@@ -3,6 +3,9 @@ package il.ac.tau.cs.software1.collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class CollectionsExercise {
 
@@ -57,8 +60,41 @@ public class CollectionsExercise {
 	 * @pre: the numbers in lst are not negative
 	 * @post: lst is not changed
 	 */
-	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+	public static List<Integer> weirdSort(List<Integer> lst, int p) { 
+		List<Integer> sortedList = new ArrayList<>(lst);
+		Collections.sort(sortedList, new weirdComparator(p));
+		return sortedList;
 	}
+
+	public static class weirdComparator implements Comparator<Integer>
+	{
+		public int p;
+		public weirdComparator(int p)
+		{
+			this.p = p;
+		}
+
+		@Override
+		public int compare(Integer a, Integer b)
+		{
+			if (a % p == b % p)
+			{
+				return 0;
+			}
+			else
+			{
+				if (Math.cos(a % p) < Math.cos(b % p))
+				{
+					return -1;
+				}
+				else
+				{
+					return 1;
+				}
+			}
+		}
+	}
+
+
+
 }
